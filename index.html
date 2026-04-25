@@ -1,0 +1,1692 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f59e0b" />
+  <title>JUAN PAPA SUPERMERCADO — POS</title>
+  <meta name="description" content="Sistema POS profesional de JUAN PAPA SUPERMERCADO: inventario, carrito y boletas en tiempo real." />
+  
+  <link rel="icon" href="https://cdn.phototourl.com/member/2026-04-25-9d075958-0112-4553-9fa5-615226538465.png" />
+  <link rel="apple-touch-icon" href="https://cdn.phototourl.com/member/2026-04-25-9d075958-0112-4553-9fa5-615226538465.png" />
+  <style>
+:root{
+  --bg:#070b16;
+  --bg-2:#0d1324;
+  --surface:rgba(22,28,46,.85);
+  --surface-solid:#161c2e;
+  --surface-2:#1d2540;
+  --border:rgba(255,255,255,.08);
+  --border-strong:#2a3454;
+  --text:#eef1f8;
+  --muted:#94a0bd;
+  --primary:#f59e0b;
+  --primary-2:#fbbf24;
+  --primary-glow:rgba(245,158,11,.45);
+  --primary-ink:#1a1203;
+  --accent:#22d3ee;
+  --accent-2:#a78bfa;
+  --success:#22c55e;
+  --danger:#ef4444;
+  --warn:#f97316;
+  --radius:18px;
+  --radius-lg:24px;
+  --shadow:0 20px 50px -20px rgba(0,0,0,.7), 0 4px 12px rgba(0,0,0,.3);
+  --shadow-sm:0 6px 18px -8px rgba(0,0,0,.5);
+  --shadow-glow:0 0 0 1px rgba(245,158,11,.25), 0 20px 60px -20px var(--primary-glow);
+  --grad-primary:linear-gradient(135deg,#fbbf24 0%,#f59e0b 50%,#ea580c 100%);
+  --grad-bg:radial-gradient(1400px 700px at 10% -10%, rgba(245,158,11,.12), transparent 55%),
+            radial-gradient(1100px 600px at 100% 100%, rgba(167,139,250,.10), transparent 55%),
+            radial-gradient(900px 500px at 50% 50%, rgba(34,211,238,.06), transparent 60%),
+            var(--bg);
+}
+.light{
+  --bg:#f4f6fb;
+  --bg-2:#fff;
+  --surface:rgba(255,255,255,.85);
+  --surface-solid:#fff;
+  --surface-2:#f1f3f9;
+  --border:rgba(15,20,40,.08);
+  --border-strong:#dbe0ec;
+  --text:#0f1426;
+  --muted:#5b637a;
+  --shadow:0 20px 50px -20px rgba(15,30,60,.18), 0 4px 12px rgba(15,30,60,.06);
+  --shadow-sm:0 6px 18px -10px rgba(15,30,60,.18);
+  --grad-bg:radial-gradient(1400px 700px at 10% -10%, rgba(245,158,11,.10), transparent 55%),
+            radial-gradient(1100px 600px at 100% 100%, rgba(167,139,250,.08), transparent 55%),
+            var(--bg);
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--grad-bg);background-attachment:fixed;color:var(--text);font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
+button{font-family:inherit;cursor:pointer;border:0;background:transparent;color:inherit;font-size:inherit}
+input,select,textarea{font-family:inherit;color:var(--text);background:var(--surface-2);border:1px solid var(--border-strong);border-radius:12px;padding:.8rem .95rem;outline:none;transition:.18s border-color, .18s box-shadow;width:100%;font-size:.95rem}
+input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(245,158,11,.15)}
+textarea{min-height:88px;resize:vertical}
+.hidden{display:none !important}
+::selection{background:var(--primary);color:var(--primary-ink)}
+
+/* SCROLLBAR */
+*::-webkit-scrollbar{width:10px;height:10px}
+*::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:10px}
+*::-webkit-scrollbar-thumb:hover{background:var(--primary)}
+
+/* LOGIN */
+.login-screen{min-height:100vh;display:grid;place-items:center;padding:20px;position:relative;overflow:hidden}
+.login-screen::before{content:"";position:absolute;width:600px;height:600px;border-radius:50%;background:var(--grad-primary);filter:blur(140px);opacity:.18;top:-200px;left:-200px;animation:float 14s ease-in-out infinite}
+.login-screen::after{content:"";position:absolute;width:500px;height:500px;border-radius:50%;background:linear-gradient(135deg,#22d3ee,#a78bfa);filter:blur(140px);opacity:.12;bottom:-200px;right:-200px;animation:float 18s ease-in-out infinite reverse}
+@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,30px)}}
+.login-card{position:relative;width:100%;max-width:440px;background:var(--surface);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--border);border-radius:28px;padding:36px;box-shadow:var(--shadow);text-align:center;animation:rise .5s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes rise{from{opacity:0;transform:translateY(20px) scale(.96)}to{opacity:1;transform:none}}
+.login-logo{width:104px;height:104px;border-radius:26px;object-fit:cover;box-shadow:var(--shadow-glow);margin-bottom:18px;background:#fff}
+.login-card h1{margin:.2rem 0 .1rem;font-weight:900;letter-spacing:.5px;line-height:1.05;font-size:1.7rem}
+.login-card h1 span{background:var(--grad-primary);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.login-sub{color:var(--muted);margin:.4rem 0 22px;font-size:.92rem;letter-spacing:.5px;text-transform:uppercase}
+#loginForm{display:grid;gap:10px;text-align:left}
+#loginForm label{font-size:.78rem;color:var(--muted);margin-top:6px;font-weight:600;letter-spacing:.3px;text-transform:uppercase}
+.login-error{color:var(--danger);min-height:20px;margin:.5rem 0 0;font-size:.88rem;text-align:center;font-weight:600}
+.login-foot{margin-top:20px;color:var(--muted);font-size:.78rem;letter-spacing:.5px}
+
+/* BUTTONS */
+.btn-primary{background:var(--grad-primary);color:var(--primary-ink);font-weight:700;padding:.85rem 1.2rem;border-radius:14px;box-shadow:0 8px 20px -8px var(--primary-glow);transition:transform .15s ease, box-shadow .15s, filter .15s;letter-spacing:.2px}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 28px -10px var(--primary-glow);filter:brightness(1.05)}
+.btn-primary:active{transform:translateY(0)}
+.btn-primary:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.btn-ghost{background:var(--surface-2);color:var(--text);border:1px solid var(--border-strong);padding:.8rem 1.1rem;border-radius:14px;font-weight:600;transition:.15s}
+.btn-ghost:hover{border-color:var(--primary);color:var(--primary)}
+.btn-block{width:100%}
+.icon-btn{min-width:42px;height:42px;border-radius:12px;display:inline-grid;place-items:center;background:var(--surface-2);border:1px solid var(--border-strong);font-size:18px;position:relative;transition:.15s;padding:0 10px}
+.icon-btn:hover{border-color:var(--primary);color:var(--primary);transform:translateY(-1px)}
+.cart-btn{padding:0 14px;gap:6px;font-weight:700}
+.cart-btn .badge{position:absolute;top:-6px;right:-6px;background:var(--danger);color:#fff;font-size:11px;padding:2px 6px;border-radius:999px;font-weight:800;min-width:20px;text-align:center;box-shadow:0 4px 10px rgba(239,68,68,.4)}
+
+/* APP SHELL */
+.app{min-height:100vh;display:flex;flex-direction:column}
+.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;padding:12px 20px;background:rgba(7,11,22,.7);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.light .topbar{background:rgba(255,255,255,.75)}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand img{width:42px;height:42px;border-radius:12px;object-fit:cover;background:#fff;box-shadow:var(--shadow-sm)}
+.brand strong{display:block;line-height:1.1;font-weight:800;letter-spacing:.4px;font-size:.98rem}
+.brand small{color:var(--muted);font-size:.76rem;letter-spacing:.3px}
+.topbar-actions{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:nowrap}
+.topbar-actions input[type=search]{min-width:240px;padding:.6rem .9rem;background:var(--surface-2);border-radius:12px}
+
+.view{padding:28px 24px 60px;max-width:1320px;margin:0 auto;width:100%;animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.view-title{font-size:1.6rem;margin:6px 0 22px;font-weight:800;letter-spacing:-.3px}
+.view-title small{display:block;font-size:.85rem;font-weight:500;color:var(--muted);margin-top:4px;letter-spacing:.3px}
+
+/* SECTIONS GRID — 3 PREMIUM CARDS */
+.sections-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.section-card{position:relative;background:linear-gradient(160deg,var(--surface-solid),var(--surface-2));border:1px solid var(--border);border-radius:28px;padding:30px;text-align:left;color:var(--text);box-shadow:var(--shadow);transition:transform .35s cubic-bezier(.2,.9,.3,1.1), box-shadow .35s, border-color .35s;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:22px;min-height:280px;cursor:pointer}
+.section-card::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 200px at 50% 0%, rgba(245,158,11,.18), transparent 70%);opacity:0;transition:opacity .35s}
+.section-card::after{content:"";position:absolute;inset:-1px;border-radius:28px;padding:1.5px;background:linear-gradient(135deg,rgba(245,158,11,.7),transparent 40%,rgba(34,211,238,.5));-webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .35s;pointer-events:none}
+.section-card:hover{transform:translateY(-6px);box-shadow:0 30px 60px -20px rgba(0,0,0,.7), 0 0 0 1px rgba(245,158,11,.2)}
+.section-card:hover::before,.section-card:hover::after{opacity:1}
+.section-card .logo-wrap{position:relative;display:inline-flex}
+.section-card .logo-wrap::after{content:"";position:absolute;inset:-12px;background:var(--grad-primary);border-radius:30px;filter:blur(30px);opacity:.25;z-index:-1}
+.section-card img{width:130px;height:130px;border-radius:24px;object-fit:cover;box-shadow:var(--shadow);background:#fff;position:relative;z-index:1;transition:transform .4s}
+.section-card:hover img{transform:scale(1.05) rotate(-2deg)}
+.section-meta h3{margin:0 0 6px;font-size:1.55rem;font-weight:900;letter-spacing:.5px}
+.section-meta .arrow{display:inline-flex;align-items:center;gap:6px;color:var(--primary);font-weight:700;font-size:.92rem;transition:gap .25s}
+.section-card:hover .arrow{gap:12px}
+
+/* CATALOG */
+.catalog-head{display:flex;flex-direction:column;gap:14px;margin-bottom:20px}
+.catalog-head h2{margin:0;font-size:1.7rem;font-weight:800;letter-spacing:-.3px}
+.cat-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}
+.cat-tabs button{white-space:nowrap;padding:.6rem 1.05rem;border-radius:999px;background:var(--surface-2);border:1px solid var(--border-strong);color:var(--text);font-weight:600;font-size:.9rem;transition:.18s}
+.cat-tabs button:hover{border-color:var(--primary);color:var(--primary)}
+.cat-tabs button.active{background:var(--grad-primary);color:var(--primary-ink);border-color:transparent;box-shadow:0 6px 16px -6px var(--primary-glow)}
+
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+.product{background:var(--surface-solid);border:1px solid var(--border);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s, border-color .2s, box-shadow .2s;box-shadow:var(--shadow-sm);position:relative}
+.product:hover{transform:translateY(-4px);border-color:rgba(245,158,11,.4);box-shadow:0 16px 36px -12px rgba(0,0,0,.5)}
+.product .img{aspect-ratio:1/1;background:var(--surface-2) center/cover no-repeat;position:relative}
+.product .img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.35));pointer-events:none}
+.product .body{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.product .name{font-weight:700;line-height:1.25;font-size:.97rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em}
+.product .meta{display:flex;justify-content:space-between;color:var(--muted);font-size:.8rem;align-items:center}
+.product .price{font-weight:900;color:var(--primary);font-size:1.15rem;letter-spacing:-.3px}
+.product .stock-low{color:var(--warn);font-weight:700}
+.product .stock-out{color:var(--danger);font-weight:700}
+.product button{margin:0 12px 12px;padding:.7rem;border-radius:12px;background:var(--grad-primary);color:var(--primary-ink);font-weight:700;transition:.15s;font-size:.9rem}
+.product button:hover{filter:brightness(1.05);transform:translateY(-1px)}
+.product button:disabled{background:var(--surface-2);color:var(--muted);cursor:not-allowed;transform:none;filter:none}
+
+.empty{color:var(--muted);text-align:center;padding:60px 20px;grid-column:1/-1;font-size:.95rem}
+
+/* DRAWER */
+.drawer{position:fixed;top:0;right:0;width:min(440px,100%);height:100vh;background:var(--surface-solid);border-left:1px solid var(--border);z-index:60;display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(0,0,0,.4);transform:translateX(0);animation:slideIn .3s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes slideIn{from{transform:translateX(100%)}to{transform:translateX(0)}}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--border)}
+.drawer-head strong{font-size:1.15rem;font-weight:800}
+.drawer-body{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.cart-item{display:flex;gap:12px;background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:12px;align-items:center;transition:.15s}
+.cart-item:hover{border-color:var(--primary)}
+.cart-item img{width:54px;height:54px;border-radius:10px;object-fit:cover;background:#000;flex-shrink:0}
+.cart-item .ci-info{flex:1;min-width:0}
+.cart-item .ci-name{font-weight:700;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cart-item .ci-meta{color:var(--muted);font-size:.78rem;margin-top:2px}
+.qty{display:inline-flex;align-items:center;gap:6px;background:var(--surface-solid);border-radius:10px;padding:3px}
+.qty button{width:30px;height:30px;border-radius:8px;background:var(--surface-2);border:1px solid var(--border);font-weight:800;font-size:1rem;transition:.12s}
+.qty button:hover{background:var(--primary);color:var(--primary-ink)}
+.qty span{min-width:24px;text-align:center;font-weight:800;font-size:.95rem}
+.ci-rm{color:var(--danger);font-weight:800;padding:8px;font-size:1.1rem;line-height:1}
+.drawer-foot{padding:18px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:12px;background:linear-gradient(180deg,transparent,rgba(245,158,11,.04))}
+.totals{display:flex;justify-content:space-between;font-size:1.1rem;align-items:baseline}
+.totals strong{background:var(--grad-primary);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:900;font-size:1.6rem;letter-spacing:-.5px}
+
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:50;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);animation:fadeIn .2s}
+
+/* MODAL */
+.modal{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:rgba(0,0,0,.6);padding:16px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);animation:fadeIn .2s}
+.modal-card{background:var(--surface-solid);border:1px solid var(--border);border-radius:22px;width:100%;max-width:580px;max-height:92vh;overflow:auto;box-shadow:var(--shadow);animation:pop .22s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes pop{from{transform:scale(.94) translateY(10px);opacity:0}to{transform:none;opacity:1}}
+.modal-head{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--surface-solid);z-index:1}
+.modal-head strong{font-size:1.1rem;font-weight:800}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:22px}
+.form-grid label{display:flex;flex-direction:column;gap:6px;font-size:.78rem;color:var(--muted);font-weight:600;letter-spacing:.3px;text-transform:uppercase}
+.form-grid label input,.form-grid label select,.form-grid label textarea{color:var(--text);text-transform:none;letter-spacing:normal;font-weight:400;font-size:.95rem}
+.form-grid .full{grid-column:1/-1}
+.row-end{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.row-between{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.row-between h3{margin:0;font-size:1.2rem;font-weight:800}
+.preview-img{margin-top:8px;max-width:180px;border-radius:12px;border:1px solid var(--border-strong)}
+
+/* TICKET */
+.ticket-wrap{max-width:380px}
+.ticket{padding:20px;background:#fff;color:#111;font-family:'Courier New',monospace;font-size:12.5px;line-height:1.5}
+.ticket h2{text-align:center;margin:0 0 4px;font-size:17px;letter-spacing:1.2px;font-weight:900}
+.ticket .center{text-align:center}
+.ticket hr{border:none;border-top:1px dashed #999;margin:8px 0}
+.ticket table{width:100%;border-collapse:collapse}
+.ticket th,.ticket td{padding:2px 0;text-align:left}
+.ticket th:last-child,.ticket td:last-child,.ticket th:nth-child(3),.ticket td:nth-child(3){text-align:right}
+.ticket .total{font-size:15px;font-weight:bold}
+.ticket-actions{padding:16px;gap:10px}
+
+/* ADMIN */
+.admin-tabs{display:flex;gap:4px;overflow-x:auto;padding-bottom:0;border-bottom:1px solid var(--border);margin-bottom:22px}
+.admin-tabs button{white-space:nowrap;padding:.7rem 1.1rem;border-radius:12px 12px 0 0;color:var(--muted);font-weight:600;font-size:.92rem;transition:.15s;border-bottom:2px solid transparent;margin-bottom:-1px}
+.admin-tabs button:hover{color:var(--text)}
+.admin-tabs button.active{color:var(--primary);border-bottom-color:var(--primary)}
+.admin-pane{animation:fadeIn .25s}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:22px}
+.kpi{background:var(--surface-solid);border:1px solid var(--border);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow-sm);position:relative;overflow:hidden;transition:.2s}
+.kpi:hover{transform:translateY(-2px);border-color:rgba(245,158,11,.3)}
+.kpi::before{content:"";position:absolute;top:0;right:0;width:100px;height:100px;background:var(--grad-primary);filter:blur(40px);opacity:.12;border-radius:50%}
+.kpi span{color:var(--muted);font-size:.82rem;font-weight:600;letter-spacing:.3px;text-transform:uppercase;position:relative}
+.kpi strong{font-size:1.8rem;font-weight:900;letter-spacing:-.5px;position:relative}
+.kpi.warn::before{background:var(--warn)}
+.kpi.warn strong{color:var(--warn)}
+.card{background:var(--surface-solid);border:1px solid var(--border);border-radius:18px;padding:22px;box-shadow:var(--shadow-sm)}
+.card h3{margin:0 0 14px;font-size:1.05rem;font-weight:800}
+.top-list{padding-left:20px;display:grid;gap:8px;font-size:.95rem}
+.top-list li b{color:var(--primary)}
+
+.filters{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;align-items:center}
+.filters input,.filters select{flex:1;min-width:200px;width:auto}
+
+.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:16px;background:var(--surface-solid);box-shadow:var(--shadow-sm)}
+.table{width:100%;border-collapse:collapse;min-width:720px}
+.table th,.table td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--border);font-size:.92rem;vertical-align:middle}
+.table th{background:var(--surface-2);color:var(--muted);font-weight:700;font-size:.74rem;text-transform:uppercase;letter-spacing:.6px}
+.table tr:last-child td{border-bottom:0}
+.table tbody tr{transition:.12s}
+.table tbody tr:hover{background:var(--surface-2)}
+.table img.th-img{width:44px;height:44px;border-radius:10px;object-fit:cover;background:#000}
+.tag{display:inline-block;padding:4px 10px;border-radius:999px;font-size:.74rem;font-weight:700;letter-spacing:.3px;text-transform:uppercase}
+.tag.ok{background:rgba(34,197,94,.15);color:var(--success)}
+.tag.bad{background:rgba(239,68,68,.15);color:var(--danger)}
+.tag.warn{background:rgba(249,115,22,.15);color:var(--warn)}
+.row-actions{display:flex;gap:6px;flex-wrap:wrap}
+.row-actions button{padding:7px 12px;border-radius:9px;background:var(--surface-2);border:1px solid var(--border-strong);font-size:.8rem;font-weight:700;transition:.12s}
+.row-actions button:hover{border-color:var(--primary);color:var(--primary)}
+.row-actions button.danger{color:var(--danger);border-color:rgba(239,68,68,.3)}
+.row-actions button.danger:hover{background:var(--danger);color:#fff;border-color:var(--danger)}
+
+.cat-list{display:grid;gap:10px}
+.cat-row{display:flex;align-items:center;gap:14px;background:var(--surface-solid);border:1px solid var(--border);border-radius:14px;padding:14px 18px;transition:.15s}
+.cat-row:hover{border-color:var(--primary)}
+.cat-row .cat-section{font-size:.7rem;color:var(--primary);text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+.cat-row .cat-name{font-weight:700;font-size:1rem;margin-top:2px}
+
+.nv-prod-row{padding:10px 14px;cursor:pointer;display:flex;align-items:center;gap:12px;transition:.12s;border-bottom:1px solid var(--border)}
+.nv-prod-row:last-child{border-bottom:none}
+.nv-prod-row:hover{background:var(--surface-2)}
+.nv-prod-row img{width:40px;height:40px;border-radius:8px;object-fit:cover;background:var(--surface-2);flex-shrink:0}
+.nv-prod-row .nv-pr-name{font-weight:700;font-size:.9rem}
+.nv-prod-row .nv-pr-meta{font-size:.76rem;color:var(--muted)}
+.nv-prod-row .nv-pr-price{margin-left:auto;font-weight:800;color:var(--primary);white-space:nowrap}
+.nv-cart-item{display:flex;gap:10px;background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:10px 12px;align-items:center}
+.nv-cart-item .nv-ci-name{flex:1;font-weight:700;font-size:.88rem}
+.nv-cart-item .nv-ci-price{font-size:.8rem;color:var(--muted)}
+.nv-qty{display:inline-flex;align-items:center;gap:5px}
+.nv-qty button{width:26px;height:26px;border-radius:7px;background:var(--surface-solid);border:1px solid var(--border-strong);font-weight:800;font-size:.9rem;transition:.1s}
+.nv-qty button:hover{background:var(--primary);color:var(--primary-ink)}
+.nv-qty span{min-width:22px;text-align:center;font-weight:800;font-size:.88rem}
+.nv-ci-rm{color:var(--danger);font-weight:800;padding:6px;font-size:1rem}
+.cli-row{padding:10px 14px;cursor:pointer;display:flex;align-items:center;gap:10px;transition:.12s;border-bottom:1px solid var(--border)}
+.cli-row:last-child{border-bottom:none}
+.cli-row:hover{background:var(--surface-2);color:var(--primary)}
+.cli-row .cli-name{font-weight:700;font-size:.9rem}
+.cli-row .cli-detail{font-size:.76rem;color:var(--muted)}
+
+/* TOAST */
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:var(--surface-solid);color:var(--text);border:1px solid var(--border-strong);padding:.9rem 1.3rem;border-radius:14px;box-shadow:var(--shadow);z-index:100;font-weight:700;font-size:.92rem;animation:toastIn .25s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes toastIn{from{transform:translate(-50%,20px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+
+/* RESPONSIVE */
+@media (max-width:900px){
+  .topbar-actions input[type=search]{min-width:0;width:160px}
+}
+@media (max-width:768px){
+  .topbar{padding:10px 14px;gap:8px;flex-wrap:wrap}
+  .topbar-actions{order:3;width:100%;margin-left:0;gap:6px}
+  .topbar-actions input[type=search]{flex:1;width:auto}
+  .icon-btn{min-width:40px;height:40px}
+  .brand strong{font-size:.88rem;letter-spacing:.2px}
+  .brand small{font-size:.7rem}
+  .brand img{width:38px;height:38px}
+  .form-grid{grid-template-columns:1fr;padding:18px}
+  .view{padding:20px 16px 80px}
+  .view-title{font-size:1.3rem}
+  .section-card{min-height:240px;padding:24px}
+  .section-card img{width:104px;height:104px}
+  .section-meta h3{font-size:1.3rem}
+  .products-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  .product .name{font-size:.9rem}
+  .product .price{font-size:1rem}
+  .kpi strong{font-size:1.4rem}
+  .drawer{width:100%}
+  .modal-card{border-radius:18px}
+  .admin-tabs button{padding:.6rem .85rem;font-size:.85rem}
+}
+@media (max-width:420px){
+  .sections-grid{gap:16px}
+  .section-card{min-height:200px;flex-direction:row;align-items:center;padding:18px;gap:16px}
+  .section-card img{width:80px;height:80px;border-radius:18px}
+  .section-meta h3{font-size:1.15rem}
+  .topbar-actions .icon-btn[id=themeBtn]{display:none}
+}
+
+@media print{
+  body *{visibility:hidden}
+  #ticket,#ticket *{visibility:visible}
+  #ticket{position:absolute;left:0;top:0;width:100%;background:#fff;color:#000;padding:0}
+}
+
+</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- LOGIN -->
+  <section id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <img src="https://cdn.phototourl.com/member/2026-04-25-9d075958-0112-4553-9fa5-615226538465.png" alt="JUAN PAPA SUPERMERCADO" class="login-logo" />
+      <h1>JUAN PAPA<br/><span>SUPERMERCADO</span></h1>
+      <p class="login-sub">Sistema POS Empresarial</p>
+      <form id="loginForm">
+        <label>Correo</label>
+        <input type="email" id="loginEmail" required autocomplete="username" placeholder="admin@juanpapa.com" />
+        <label>Contraseña</label>
+        <input type="password" id="loginPassword" required autocomplete="current-password" placeholder="••••••••" />
+        <button type="submit" class="btn-primary btn-block" id="loginBtn">Ingresar</button>
+        <button type="button" class="btn-ghost btn-block" id="registerBtn">Crear cuenta admin</button>
+        <p class="login-error" id="loginError"></p>
+      </form>
+      <p class="login-foot">© JUAN PAPA SUPERMERCADO</p>
+    </div>
+  </section>
+
+  <!-- APP -->
+  <main id="app" class="app hidden">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <button class="icon-btn" id="backBtn" title="Atrás" aria-label="Atrás">←</button>
+      <div class="brand">
+        <img src="https://cdn.phototourl.com/member/2026-04-25-9d075958-0112-4553-9fa5-615226538465.png" alt="" />
+        <div>
+          <strong>JUAN PAPA SUPERMERCADO</strong>
+          <small id="sectionLabel">Inicio</small>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <input id="searchInput" type="search" placeholder="Buscar producto…" />
+        <button class="icon-btn" id="themeBtn" title="Modo">🌙</button>
+        <button class="icon-btn cart-btn" id="cartBtn" title="Carrito">
+          🛒 <span class="badge" id="cartCount">0</span>
+        </button>
+        <button class="icon-btn" id="adminBtn" title="Admin">⚙️</button>
+        <button class="icon-btn" id="logoutBtn" title="Salir">⎋</button>
+      </div>
+    </header>
+
+    <!-- HOME: 3 SECCIONES -->
+    <section id="homeView" class="view">
+      <h2 class="view-title">Bienvenido a JUAN PAPA SUPERMERCADO<small>Selecciona un área para comenzar</small></h2>
+      <div class="sections-grid">
+        <button class="section-card" data-section="TABAQUERIA">
+          <div class="logo-wrap"><img src="https://cdn.phototourl.com/member/2026-04-25-d7e5d839-d0e7-4240-bc4e-cc3bf7d05589.png" alt="Tabaquería" /></div>
+          <div class="section-meta">
+            <h3>TABAQUERIA</h3>
+            <span class="arrow">Explorar productos <span>→</span></span>
+          </div>
+        </button>
+        <button class="section-card" data-section="SUPERMERCADO">
+          <div class="logo-wrap"><img src="https://cdn.phototourl.com/member/2026-04-25-39f9490d-74da-435b-956a-3fa103ead3a9.png" alt="Supermercado" /></div>
+          <div class="section-meta">
+            <h3>SUPERMERCADO</h3>
+            <span class="arrow">Explorar productos <span>→</span></span>
+          </div>
+        </button>
+        <button class="section-card" data-section="JUAN PAPA">
+          <div class="logo-wrap"><img src="https://cdn.phototourl.com/member/2026-04-25-9d075958-0112-4553-9fa5-615226538465.png" alt="Juan Papa" /></div>
+          <div class="section-meta">
+            <h3>JUAN PAPA</h3>
+            <span class="arrow">Explorar productos <span>→</span></span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- CATALOG -->
+    <section id="catalogView" class="view hidden">
+      <div class="catalog-head">
+        <h2 id="catalogTitle">Sección</h2>
+        <div class="cat-tabs" id="catTabs"></div>
+      </div>
+      <div class="products-grid" id="productsGrid">
+        <p class="empty">Sin productos. El administrador puede agregarlos desde ⚙️.</p>
+      </div>
+    </section>
+
+    <!-- ADMIN -->
+    <section id="adminView" class="view hidden">
+      <div class="admin-tabs">
+        <button data-tab="dashboard" class="active">Dashboard</button>
+        <button data-tab="products">Productos</button>
+        <button data-tab="categories">Categorías</button>
+        <button data-tab="clientes">Clientes</button>
+        <button data-tab="sales">Ventas</button>
+        <button data-tab="stock">Stock</button>
+        <button data-tab="users">Usuarios</button>
+      </div>
+
+      <div class="admin-pane" id="pane-dashboard">
+        <div class="kpi-grid">
+          <div class="kpi"><span>Ventas hoy</span><strong id="kpiSalesToday">$0</strong></div>
+          <div class="kpi"><span>Tickets hoy</span><strong id="kpiTicketsToday">0</strong></div>
+          <div class="kpi"><span>Productos</span><strong id="kpiProducts">0</strong></div>
+          <div class="kpi warn"><span>Stock bajo</span><strong id="kpiLowStock">0</strong></div>
+        </div>
+        <div class="card">
+          <h3>Más vendidos</h3>
+          <ol id="topProducts" class="top-list"><li class="empty">Sin datos aún.</li></ol>
+        </div>
+      </div>
+
+      <div class="admin-pane hidden" id="pane-products">
+        <div class="row-between">
+          <h3>Productos</h3>
+          <button class="btn-primary" id="newProductBtn">+ Nuevo producto</button>
+        </div>
+        <div class="filters">
+          <select id="prodSectionFilter">
+            <option value="">Todas las secciones</option>
+            <option>TABAQUERIA</option><option>SUPERMERCADO</option><option>JUAN PAPA</option>
+          </select>
+          <input id="prodSearch" type="search" placeholder="Buscar…" />
+          <button class="btn-ghost" id="exportProductsBtn">Exportar Excel</button>
+        </div>
+        <div class="table-wrap">
+          <table class="table" id="productsTable">
+            <thead><tr><th>Imagen</th><th>Nombre</th><th>Sección</th><th>Categoría</th><th>Precio</th><th>Stock</th><th>Estado</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="admin-pane hidden" id="pane-categories">
+        <div class="row-between">
+          <h3>Categorías</h3>
+          <button class="btn-primary" id="newCategoryBtn">+ Nueva categoría</button>
+        </div>
+        <div class="cat-list" id="catList"></div>
+      </div>
+
+      <!-- CLIENTES PANE -->
+      <div class="admin-pane hidden" id="pane-clientes">
+        <div class="row-between">
+          <h3>Clientes</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn-ghost" id="exportClientesBtn">Exportar Excel</button>
+            <button class="btn-primary" id="newClienteBtn">+ Nuevo cliente</button>
+          </div>
+        </div>
+        <div class="filters"><input id="clienteSearch" type="search" placeholder="Buscar por nombre, RUT o teléfono…" /></div>
+        <div class="table-wrap">
+          <table class="table" id="clientesTable">
+            <thead><tr><th>Nombre</th><th>RUT</th><th>Teléfono</th><th>Email</th><th>Dirección</th><th>Ventas</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- VENTAS PANE -->
+      <div class="admin-pane hidden" id="pane-sales">
+        <div class="row-between">
+          <h3>Ventas</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn-ghost" id="exportSalesBtn">Exportar Excel</button>
+            <button class="btn-primary" id="newSaleBtn">+ Nueva venta</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="table" id="salesTable">
+            <thead><tr><th>N°</th><th>Fecha</th><th>Cliente</th><th>Items</th><th>Total</th><th>Pago</th><th>Cajero</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="admin-pane hidden" id="pane-stock">
+        <h3>Movimientos de stock</h3>
+        <div class="table-wrap">
+          <table class="table" id="stockTable">
+            <thead><tr><th>Fecha</th><th>Producto</th><th>Tipo</th><th>Cant.</th><th>Antes</th><th>Después</th><th>Usuario</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="admin-pane hidden" id="pane-users">
+        <h3>Usuarios</h3>
+        <div class="table-wrap">
+          <table class="table" id="usersTable">
+            <thead><tr><th>Email</th><th>Rol</th><th>Creado</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CART DRAWER -->
+  <aside id="cartDrawer" class="drawer hidden" aria-hidden="true">
+    <div class="drawer-head">
+      <strong>Carrito</strong>
+      <button class="icon-btn" id="closeCart">✕</button>
+    </div>
+    <div class="drawer-body" id="cartItems"></div>
+    <div class="drawer-foot">
+      <div class="totals"><span>Total</span><strong id="cartTotal">$0</strong></div>
+      <button class="btn-primary btn-block" id="checkoutBtn">Cobrar y emitir boleta</button>
+    </div>
+  </aside>
+  <div id="overlay" class="overlay hidden"></div>
+
+  <!-- PRODUCT MODAL -->
+  <div id="productModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head"><strong id="productModalTitle">Nuevo producto</strong><button class="icon-btn" data-close>✕</button></div>
+      <form id="productForm" class="form-grid">
+        <label>Sección
+          <select id="pSection" required>
+            <option value="">Seleccione…</option>
+            <option>TABAQUERIA</option><option>SUPERMERCADO</option><option>JUAN PAPA</option>
+          </select>
+        </label>
+        <label>Categoría
+          <select id="pCategory" required></select>
+        </label>
+        <label>Nombre <input id="pName" required maxlength="80" /></label>
+        <label>Código <input id="pCode" /></label>
+        <label>Precio (CLP) <input id="pPrice" type="number" step="1" min="0" required placeholder="Ej: 1990" /></label>
+        <label>Stock <input id="pStock" type="number" min="0" required /></label>
+        <label>Estado
+          <select id="pStatus"><option value="disponible">Disponible</option><option value="agotado">Agotado</option></select>
+        </label>
+        <label class="full">Descripción <textarea id="pDesc" maxlength="280"></textarea></label>
+        <label class="full">Imagen
+          <input id="pImage" type="file" accept="image/*" />
+          <img id="pImagePreview" class="preview-img hidden" alt="" />
+        </label>
+        <div class="full row-end">
+          <button type="button" class="btn-ghost" data-close>Cancelar</button>
+          <button type="submit" class="btn-primary" id="saveProductBtn">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- CATEGORY MODAL -->
+  <div id="categoryModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head"><strong id="categoryModalTitle">Nueva categoría</strong><button class="icon-btn" data-close>✕</button></div>
+      <form id="categoryForm" class="form-grid">
+        <label>Sección
+          <select id="cSection" required>
+            <option value="">Seleccione…</option>
+            <option>TABAQUERIA</option><option>SUPERMERCADO</option><option>JUAN PAPA</option>
+          </select>
+        </label>
+        <label>Nombre <input id="cName" required maxlength="40" /></label>
+        <label>Orden <input id="cOrder" type="number" value="0" /></label>
+        <div class="full row-end">
+          <button type="button" class="btn-ghost" data-close>Cancelar</button>
+          <button type="submit" class="btn-primary">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- CHECKOUT MODAL -->
+  <div id="checkoutModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head"><strong>Emitir boleta</strong><button class="icon-btn" data-close>✕</button></div>
+      <form id="checkoutForm" class="form-grid">
+        <label>Cliente (opcional) <input id="chCustomer" maxlength="80" /></label>
+        <label>Método de pago
+          <select id="chMethod"><option>Efectivo</option><option>Yape</option><option>Plin</option><option>Tarjeta</option><option>Transferencia</option></select>
+        </label>
+        <label class="full">Observaciones <textarea id="chNotes" maxlength="200"></textarea></label>
+        <div class="full row-end">
+          <button type="button" class="btn-ghost" data-close>Cancelar</button>
+          <button type="submit" class="btn-primary">Confirmar venta</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TICKET PREVIEW -->
+  <div id="ticketModal" class="modal hidden">
+    <div class="modal-card ticket-wrap">
+      <div class="modal-head"><strong>Boleta emitida</strong><button class="icon-btn" data-close>✕</button></div>
+      <div id="ticket" class="ticket"></div>
+      <div class="row-end ticket-actions">
+        <button class="btn-ghost" id="printTicketBtn">Imprimir</button>
+        <button class="btn-primary" id="pdfTicketBtn">Descargar PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLIENTE MODAL -->
+  <div id="clienteModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head"><strong id="clienteModalTitle">Nuevo cliente</strong><button class="icon-btn" data-close>✕</button></div>
+      <form id="clienteForm" class="form-grid">
+        <label class="full">Nombre completo <input id="clNombre" required maxlength="80" placeholder="Ej: Juan García" /></label>
+        <label>RUT <input id="clRut" maxlength="12" placeholder="12.345.678-9" /></label>
+        <label>Teléfono <input id="clTelefono" type="tel" maxlength="20" placeholder="+56 9 1234 5678" /></label>
+        <label class="full">Email <input id="clEmail" type="email" maxlength="80" placeholder="cliente@email.com" /></label>
+        <label class="full">Dirección <input id="clDireccion" maxlength="120" placeholder="Calle, número, ciudad" /></label>
+        <label class="full">Notas <textarea id="clNotas" maxlength="300" placeholder="Observaciones del cliente…"></textarea></label>
+        <div class="full row-end">
+          <button type="button" class="btn-ghost" data-close>Cancelar</button>
+          <button type="submit" class="btn-primary" id="saveClienteBtn">Guardar cliente</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- NUEVA VENTA MODAL -->
+  <div id="nuevaVentaModal" class="modal hidden">
+    <div class="modal-card" style="max-width:700px">
+      <div class="modal-head"><strong>Nueva venta</strong><button class="icon-btn" data-close>✕</button></div>
+      <div style="padding:20px;display:flex;flex-direction:column;gap:16px">
+
+        <!-- Cliente -->
+        <div>
+          <label style="font-size:.78rem;color:var(--muted);font-weight:600;letter-spacing:.3px;text-transform:uppercase;display:block;margin-bottom:6px">Cliente (opcional)</label>
+          <input id="nvClienteSearch" placeholder="Buscar cliente guardado…" autocomplete="off" />
+          <div id="nvClienteResults" style="border:1px solid var(--border-strong);border-radius:12px;background:var(--surface-solid);max-height:180px;overflow-y:auto;margin-top:4px;box-shadow:var(--shadow-sm);display:none"></div>
+          <div id="nvClienteSeleccionado" style="display:none;margin-top:8px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);border-radius:12px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between">
+            <div><strong id="nvClienteNombre" style="font-size:.93rem"></strong><br/><small id="nvClienteDetalle" style="color:var(--muted);font-size:.78rem"></small></div>
+            <button type="button" id="nvLimpiarCliente" style="color:var(--danger);font-size:1.1rem;padding:4px 8px;border-radius:8px">✕</button>
+          </div>
+          <input id="nvClienteManual" placeholder="O escribe nombre manual…" style="margin-top:8px" maxlength="80" />
+        </div>
+
+        <!-- Buscar productos -->
+        <div>
+          <label style="font-size:.78rem;color:var(--muted);font-weight:600;letter-spacing:.3px;text-transform:uppercase;display:block;margin-bottom:6px">Agregar productos al carrito</label>
+          <input id="nvProdSearch" placeholder="Buscar producto por nombre o código…" autocomplete="off" />
+          <div id="nvProdResults" style="border:1px solid var(--border-strong);border-radius:12px;background:var(--surface-solid);max-height:200px;overflow-y:auto;margin-top:4px;box-shadow:var(--shadow-sm);display:none"></div>
+        </div>
+
+        <!-- Carrito de la venta -->
+        <div>
+          <label style="font-size:.78rem;color:var(--muted);font-weight:600;letter-spacing:.3px;text-transform:uppercase;display:block;margin-bottom:8px">Carrito de la venta</label>
+          <div id="nvCartItems" style="display:flex;flex-direction:column;gap:8px;min-height:60px">
+            <p style="color:var(--muted);text-align:center;padding:20px;font-size:.9rem">Agrega productos usando el buscador</p>
+          </div>
+          <div style="border-top:1px solid var(--border);margin-top:12px;padding-top:12px;display:flex;justify-content:space-between;align-items:baseline">
+            <span style="font-weight:600;color:var(--muted)">Total</span>
+            <strong id="nvTotal" style="font-size:1.7rem;font-weight:900;background:var(--grad-primary);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">$0</strong>
+          </div>
+        </div>
+
+        <!-- Pago -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:.78rem;color:var(--muted);font-weight:600;letter-spacing:.3px;text-transform:uppercase">
+            Método de pago
+            <select id="nvMetodo"><option>Efectivo</option><option>Yape</option><option>Plin</option><option>Tarjeta</option><option>Transferencia</option></select>
+          </label>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:.78rem;color:var(--muted);font-weight:600;letter-spacing:.3px;text-transform:uppercase">
+            Observaciones
+            <input id="nvNotas" maxlength="200" placeholder="Opcional…" />
+          </label>
+        </div>
+
+        <div style="display:flex;gap:10px;justify-content:flex-end;padding-top:4px">
+          <button type="button" class="btn-ghost" data-close>Cancelar</button>
+          <button type="button" class="btn-primary" id="nvConfirmarBtn">✓ Confirmar y emitir boleta</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Firebase via CDN (compat for plain JS) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+  <!-- PDF + Excel -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <!-- App -->
+  <script>
+/* JUAN PAPA SUPERMERCADO — POS
+   HTML + CSS + JS + Firebase (compat SDK)
+*/
+
+// =============== FIREBASE ===============
+const firebaseConfig = {
+  apiKey: "AIzaSyB5bxqj6WxTvplKaknrUkl9cBBURJcugSA",
+  authDomain: "inventario-e7ddf.firebaseapp.com",
+  projectId: "inventario-e7ddf",
+  storageBucket: "inventario-e7ddf.firebasestorage.app",
+  messagingSenderId: "314364542509",
+  appId: "1:314364542509:web:78c9e78a9c39c57bb742a4",
+  measurementId: "G-5PR8KVMZMZ"
+};
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+const storage = firebase.storage();
+const FieldValue = firebase.firestore.FieldValue;
+
+// =============== STATE ===============
+const state = {
+  user: null,
+  role: "cajero",
+  section: null,
+  category: null,
+  products: [],
+  categories: [],
+  sales: [],
+  stockMoves: [],
+  users: [],
+  customers: [],
+  cart: loadCart(),
+  unsub: { products:null, categories:null, sales:null, stockMoves:null, users:null, customers:null },
+  editingProductId: null,
+  editingCategoryId: null,
+  editingCustomerId: null,
+  nvCart: [],
+  nvClienteId: null,
+};
+
+// =============== HELPERS ===============
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+const CLP = new Intl.NumberFormat('es-CL', { style:'currency', currency:'CLP', maximumFractionDigits:0 });
+const fmt = n => CLP.format(Math.round(Number(n)||0));
+const fmtPlain = n => new Intl.NumberFormat('es-CL', {maximumFractionDigits:0}).format(Math.round(Number(n)||0));
+const todayKey = d => { const x = d?new Date(d):new Date(); return x.toISOString().slice(0,10); };
+
+function toast(msg, ms=2200){
+  const t = $("#toast"); t.textContent = msg; t.classList.remove("hidden");
+  clearTimeout(toast._t); toast._t = setTimeout(()=>t.classList.add("hidden"), ms);
+}
+function saveCart(){ localStorage.setItem("jp_cart", JSON.stringify(state.cart)); }
+function loadCart(){ try{ return JSON.parse(localStorage.getItem("jp_cart"))||[] }catch(e){ return [] } }
+
+// =============== THEME ===============
+const initTheme = () => {
+  const saved = localStorage.getItem("jp_theme") || "dark";
+  if (saved === "light") document.documentElement.classList.add("light");
+};
+initTheme();
+$("#themeBtn")?.addEventListener("click", () => {
+  document.documentElement.classList.toggle("light");
+  const isLight = document.documentElement.classList.contains("light");
+  localStorage.setItem("jp_theme", isLight?"light":"dark");
+  $("#themeBtn").textContent = isLight ? "☀️" : "🌙";
+});
+
+// =============== AUTH ===============
+auth.onAuthStateChanged(async (user) => {
+  state.user = user;
+  if (user) {
+    // Get role
+    const udoc = await db.collection("users").doc(user.uid).get();
+    if (!udoc.exists) {
+      // First user becomes admin
+      const usersSnap = await db.collection("users").limit(1).get();
+      const isFirst = usersSnap.empty;
+      await db.collection("users").doc(user.uid).set({
+        email: user.email, role: "admin", createdAt: FieldValue.serverTimestamp()
+      });
+      state.role = "admin";
+    } else {
+      state.role = "admin";
+    }
+    showApp();
+  } else {
+    showLogin();
+  }
+});
+
+$("#loginForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const email = $("#loginEmail").value.trim();
+  const pass = $("#loginPassword").value;
+  $("#loginError").textContent = "";
+  $("#loginBtn").disabled = true;
+  try {
+    await auth.signInWithEmailAndPassword(email, pass);
+  } catch (err) {
+    $("#loginError").textContent = traduceFirebaseError(err);
+  } finally { $("#loginBtn").disabled = false; }
+});
+
+$("#registerBtn").addEventListener("click", async () => {
+  const email = $("#loginEmail").value.trim();
+  const pass = $("#loginPassword").value;
+  if (!email || pass.length < 6) { $("#loginError").textContent = "Email y contraseña (mín. 6 caracteres)"; return; }
+  $("#loginError").textContent = "";
+  try { await auth.createUserWithEmailAndPassword(email, pass); }
+  catch (err) { $("#loginError").textContent = traduceFirebaseError(err); }
+});
+
+$("#logoutBtn").addEventListener("click", () => auth.signOut());
+
+function traduceFirebaseError(err){
+  const c = err.code||"";
+  if (c.includes("invalid-credential")||c.includes("wrong-password")||c.includes("user-not-found")) return "Credenciales inválidas";
+  if (c.includes("email-already-in-use")) return "Ese correo ya está registrado";
+  if (c.includes("weak-password")) return "Contraseña muy débil (mín. 6)";
+  if (c.includes("invalid-email")) return "Correo inválido";
+  if (c.includes("network")) return "Sin conexión";
+  return err.message || "Error";
+}
+
+// =============== UI VIEWS ===============
+function showLogin(){
+  $("#loginScreen").classList.remove("hidden");
+  $("#app").classList.add("hidden");
+  Object.values(state.unsub).forEach(u => u && u());
+  state.unsub = { products:null, categories:null, sales:null, stockMoves:null, users:null, customers:null };
+}
+function showApp(){
+  $("#loginScreen").classList.add("hidden");
+  $("#app").classList.remove("hidden");
+  $("#adminBtn").classList.remove("hidden");
+  subscribeAll();
+  goHome();
+}
+function goHome(){
+  state.section = null; state.category = null;
+  $("#sectionLabel").textContent = "Inicio";
+  switchView("home");
+}
+function switchView(name){
+  ["home","catalog","admin"].forEach(v => {
+    $("#"+v+"View").classList.toggle("hidden", v !== name);
+  });
+}
+
+$("#backBtn").addEventListener("click", () => {
+  if (!$("#adminView").classList.contains("hidden")) { goHome(); return; }
+  if (!$("#catalogView").classList.contains("hidden")) { goHome(); return; }
+});
+
+$$(".section-card").forEach(card => {
+  card.addEventListener("click", () => openSection(card.dataset.section));
+});
+
+function openSection(section){
+  state.section = section;
+  state.category = null;
+  $("#sectionLabel").textContent = section;
+  $("#catalogTitle").textContent = section;
+  renderCategoryTabs();
+  renderProducts();
+  switchView("catalog");
+}
+
+// =============== FIRESTORE SUBS ===============
+function subscribeAll(){
+  state.unsub.products = db.collection("products").onSnapshot(snap => {
+    state.products = snap.docs.map(d => ({id:d.id, ...d.data()}));
+    renderProducts(); renderProductsTable(); renderDashboard();
+  });
+  state.unsub.categories = db.collection("categories").orderBy("order","asc").onSnapshot(snap => {
+    state.categories = snap.docs.map(d => ({id:d.id, ...d.data()}));
+    renderCategoryTabs(); renderCategoriesList(); refreshCategorySelect();
+  });
+  state.unsub.sales = db.collection("sales").orderBy("createdAt","desc").limit(500).onSnapshot(snap => {
+    state.sales = snap.docs.map(d => ({id:d.id, ...d.data()}));
+    renderSalesTable(); renderDashboard();
+  });
+  state.unsub.stockMoves = db.collection("stockMoves").orderBy("createdAt","desc").limit(300).onSnapshot(snap => {
+    state.stockMoves = snap.docs.map(d => ({id:d.id, ...d.data()}));
+    renderStockTable();
+  });
+  try {
+    state.unsub.customers = db.collection("customers").onSnapshot(snap => {
+      state.customers = snap.docs.map(d => ({id:d.id, ...d.data()}))
+        .sort((a,b) => (a.nombre||"").localeCompare(b.nombre||""));
+      renderClientesTable();
+    }, err => { console.warn("customers:", err.message); });
+  } catch(e){ console.warn(e); }
+  if (state.role === "admin") {
+    state.unsub.users = db.collection("users").onSnapshot(snap => {
+      state.users = snap.docs.map(d => ({id:d.id, ...d.data()}));
+      renderUsersTable();
+    });
+  }
+}
+
+// =============== CATALOG ===============
+function renderCategoryTabs(){
+  if (!state.section) return;
+  const tabs = $("#catTabs");
+  const cats = state.categories.filter(c => c.section === state.section);
+  tabs.innerHTML = `<button class="${!state.category?'active':''}" data-cat="">Todas</button>` +
+    cats.map(c => `<button class="${state.category===c.id?'active':''}" data-cat="${c.id}">${escape(c.name)}</button>`).join("");
+  $$("#catTabs button").forEach(b => b.addEventListener("click", () => {
+    state.category = b.dataset.cat || null;
+    renderCategoryTabs(); renderProducts();
+  }));
+}
+
+$("#searchInput").addEventListener("input", () => renderProducts());
+
+function renderProducts(){
+  if ($("#catalogView").classList.contains("hidden")) return;
+  const grid = $("#productsGrid");
+  const q = $("#searchInput").value.trim().toLowerCase();
+  let list = state.products.filter(p => p.section === state.section);
+  if (state.category) list = list.filter(p => p.categoryId === state.category);
+  if (q) list = list.filter(p => (p.name||"").toLowerCase().includes(q) || (p.code||"").toLowerCase().includes(q));
+  if (!list.length) { grid.innerHTML = `<p class="empty">Sin productos en esta sección.</p>`; return; }
+  grid.innerHTML = list.map(p => {
+    const out = (p.status==="agotado") || (p.stock<=0);
+    const low = !out && p.stock<=5;
+    return `
+    <article class="product">
+      <div class="img" style="background-image:url('${p.imageUrl||""}')"></div>
+      <div class="body">
+        <div class="name">${escape(p.name)}</div>
+        <div class="meta">
+          <span>${escape(catName(p.categoryId))}</span>
+          <span class="${out?'stock-out':low?'stock-low':''}">Stock: ${p.stock||0}</span>
+        </div>
+        <div class="price">${fmt(p.price)}</div>
+      </div>
+      <button ${out?'disabled':''} data-add="${p.id}">${out?'Agotado':'Agregar al carrito'}</button>
+    </article>`;
+  }).join("");
+  $$("#productsGrid [data-add]").forEach(b => b.addEventListener("click", () => addToCart(b.dataset.add)));
+}
+
+function catName(id){ return state.categories.find(c=>c.id===id)?.name || "—"; }
+function escape(s){ return String(s??"").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+// =============== CART ===============
+$("#cartBtn").addEventListener("click", openCart);
+$("#closeCart").addEventListener("click", closeCart);
+$("#overlay").addEventListener("click", () => { closeCart(); closeAllModals(); });
+
+function openCart(){ $("#cartDrawer").classList.remove("hidden"); $("#overlay").classList.remove("hidden"); renderCart(); }
+function closeCart(){ $("#cartDrawer").classList.add("hidden"); $("#overlay").classList.add("hidden"); }
+
+function addToCart(productId){
+  const p = state.products.find(x => x.id === productId);
+  if (!p) return;
+  const existing = state.cart.find(i => i.id === productId);
+  const newQty = (existing?.qty||0) + 1;
+  if (newQty > (p.stock||0)) { toast("Stock insuficiente"); return; }
+  if (existing) existing.qty = newQty;
+  else state.cart.push({ id:p.id, name:p.name, price:p.price, qty:1, section:p.section, imageUrl:p.imageUrl||"" });
+  saveCart(); updateCartBadge(); toast("Agregado al carrito");
+}
+function updateCartBadge(){
+  const total = state.cart.reduce((s,i)=>s+i.qty,0);
+  $("#cartCount").textContent = total;
+}
+function renderCart(){
+  const body = $("#cartItems");
+  if (!state.cart.length) { body.innerHTML = `<p class="empty">Carrito vacío</p>`; $("#cartTotal").textContent = fmt(0); return; }
+  body.innerHTML = state.cart.map(i => `
+    <div class="cart-item">
+      <img src="${i.imageUrl||"https://via.placeholder.com/48"}" alt="" />
+      <div class="ci-info">
+        <div class="ci-name">${escape(i.name)}</div>
+        <div class="ci-meta">${escape(i.section)} · ${fmt(i.price)}</div>
+      </div>
+      <div class="qty">
+        <button data-dec="${i.id}">−</button>
+        <span>${i.qty}</span>
+        <button data-inc="${i.id}">+</button>
+      </div>
+      <button class="ci-rm" data-rm="${i.id}">✕</button>
+    </div>`).join("");
+  $("#cartTotal").textContent = fmt(state.cart.reduce((s,i)=>s+i.price*i.qty,0));
+  $$("#cartItems [data-inc]").forEach(b=>b.addEventListener("click",()=>changeQty(b.dataset.inc, +1)));
+  $$("#cartItems [data-dec]").forEach(b=>b.addEventListener("click",()=>changeQty(b.dataset.dec, -1)));
+  $$("#cartItems [data-rm]").forEach(b=>b.addEventListener("click",()=>{
+    state.cart = state.cart.filter(i => i.id !== b.dataset.rm); saveCart(); updateCartBadge(); renderCart();
+  }));
+}
+function changeQty(id, delta){
+  const item = state.cart.find(i=>i.id===id); if (!item) return;
+  const p = state.products.find(x=>x.id===id);
+  const newQty = item.qty + delta;
+  if (newQty <= 0) { state.cart = state.cart.filter(i=>i.id!==id); }
+  else { if (p && newQty > (p.stock||0)) { toast("Stock insuficiente"); return; } item.qty = newQty; }
+  saveCart(); updateCartBadge(); renderCart();
+}
+updateCartBadge();
+
+// =============== CHECKOUT ===============
+$("#checkoutBtn").addEventListener("click", () => {
+  if (!state.cart.length) { toast("Carrito vacío"); return; }
+  $("#checkoutModal").classList.remove("hidden");
+});
+closeAllModals(); // ensure hidden
+
+$("#checkoutForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const customer = $("#chCustomer").value.trim();
+  const method = $("#chMethod").value;
+  const notes = $("#chNotes").value.trim();
+  const btn = $("#checkoutForm button[type=submit]"); btn.disabled = true;
+  try {
+    const sale = await commitSale({ customer, method, notes, customerName: customer||null });
+    closeAllModals();
+    closeCart();
+    showTicket(sale);
+    toast("Venta registrada");
+  } catch (err) {
+    console.error(err); toast(err.message || "Error en la venta");
+  } finally { btn.disabled = false; }
+});
+
+async function commitSale({customer, method, notes, customerId=null, customerName=null}){
+  // Atomic transaction: validate stock, decrement, create sale + stockMoves
+  const items = state.cart.map(i => ({...i}));
+  const total = items.reduce((s,i)=>s+i.price*i.qty,0);
+  const saleRef = db.collection("sales").doc();
+  const number = await nextSaleNumber();
+
+  await db.runTransaction(async (tx) => {
+    const refs = items.map(i => db.collection("products").doc(i.id));
+    const snaps = await Promise.all(refs.map(r => tx.get(r)));
+    snaps.forEach((s, idx) => {
+      if (!s.exists) throw new Error(`Producto eliminado: ${items[idx].name}`);
+      const cur = s.data().stock||0;
+      if (cur < items[idx].qty) throw new Error(`Stock insuficiente: ${items[idx].name}`);
+    });
+    snaps.forEach((s, idx) => {
+      const cur = s.data().stock||0;
+      const next = cur - items[idx].qty;
+      tx.update(refs[idx], { stock: next, status: next<=0 ? "agotado" : "disponible" });
+      const moveRef = db.collection("stockMoves").doc();
+      tx.set(moveRef, {
+        productId: items[idx].id, productName: items[idx].name,
+        type: "salida", qty: items[idx].qty, before: cur, after: next,
+        userEmail: state.user.email, saleNumber: number,
+        createdAt: FieldValue.serverTimestamp()
+      });
+    });
+    tx.set(saleRef, {
+      number, items, total, method, customer: customer||null, notes: notes||null,
+      customerId: customerId||null, customerName: customerName||customer||null,
+      cashierEmail: state.user.email, cashierUid: state.user.uid,
+      createdAt: FieldValue.serverTimestamp(), dateKey: todayKey()
+    });
+  });
+
+  state.cart = []; saveCart(); updateCartBadge();
+  return { id: saleRef.id, number, items, total, method, customer: customerName||customer, notes,
+    cashierEmail: state.user.email, createdAt: new Date() };
+}
+
+async function nextSaleNumber(){
+  const counterRef = db.collection("meta").doc("counters");
+  return await db.runTransaction(async tx => {
+    const snap = await tx.get(counterRef);
+    const cur = snap.exists ? (snap.data().sale||0) : 0;
+    const next = cur + 1;
+    tx.set(counterRef, { sale: next }, { merge: true });
+    return next;
+  });
+}
+
+// =============== TICKET ===============
+function ticketHTML(s){
+  const date = (s.createdAt?.toDate ? s.createdAt.toDate() : new Date(s.createdAt||Date.now()));
+  const rows = s.items.map(i => `
+    <tr><td>${i.qty}</td><td>${escape(i.name)}</td><td>${fmtPlain(i.price)}</td><td>${fmtPlain(i.price*i.qty)}</td></tr>
+  `).join("");
+  return `
+    <h2>JUAN PAPA</h2>
+    <p class="center">SUPERMERCADO</p>
+    <p class="center">Boleta de Venta</p>
+    <hr/>
+    <p>N°: <b>${String(s.number).padStart(6,"0")}</b></p>
+    <p>Fecha: ${date.toLocaleString()}</p>
+    <p>Cajero: ${escape(s.cashierEmail||"-")}</p>
+    ${s.customer?`<p>Cliente: ${escape(s.customer)}</p>`:""}
+    <p>Pago: ${escape(s.method||"")}</p>
+    <hr/>
+    <table>
+      <thead><tr><th>Cant</th><th>Producto</th><th>P.U.</th><th>Imp</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+    <hr/>
+    <p class="total" style="text-align:right">TOTAL: ${fmt(s.total)}</p>
+    ${s.notes?`<p>Obs: ${escape(s.notes)}</p>`:""}
+    <hr/>
+    <p class="center">¡Gracias por su compra!</p>
+    <p class="center">JUAN PAPA SUPERMERCADO</p>
+  `;
+}
+function showTicket(sale){
+  $("#ticket").innerHTML = ticketHTML(sale);
+  $("#ticketModal").classList.remove("hidden");
+  $("#ticketModal").dataset.sale = JSON.stringify({...sale, createdAt: undefined});
+}
+$("#printTicketBtn").addEventListener("click", () => window.print());
+$("#pdfTicketBtn").addEventListener("click", () => downloadTicketPDF());
+
+function downloadTicketPDF(){
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({unit:"mm", format:[80, 200]});
+  const ticket = $("#ticket");
+  const lines = ticket.innerText.split("\n").map(l=>l.trim()).filter(Boolean);
+  let y = 8;
+  doc.setFont("courier","bold"); doc.setFontSize(12);
+  lines.forEach(l => {
+    if (y > 190) { doc.addPage(); y = 8; }
+    if (/^JUAN PAPA$/.test(l) || /^SUPERMERCADO$/.test(l) || /Boleta de Venta/.test(l)) {
+      doc.setFont("courier","bold"); doc.setFontSize(12);
+      doc.text(l, 40, y, {align:"center"});
+    } else if (/^TOTAL:/.test(l)) {
+      doc.setFont("courier","bold"); doc.setFontSize(11);
+      doc.text(l, 75, y, {align:"right"});
+    } else {
+      doc.setFont("courier","normal"); doc.setFontSize(9);
+      doc.text(l, 5, y);
+    }
+    y += 5;
+  });
+  doc.save(`Boleta-JUANPAPA-${Date.now()}.pdf`);
+}
+
+// =============== ADMIN ===============
+$("#adminBtn").addEventListener("click", () => {
+  if (state.role !== "admin") { toast("Solo administradores"); return; }
+  switchView("admin");
+  $("#sectionLabel").textContent = "Panel administrador";
+});
+$$(".admin-tabs button").forEach(b => b.addEventListener("click", () => {
+  $$(".admin-tabs button").forEach(x => x.classList.remove("active"));
+  b.classList.add("active");
+  $$(".admin-pane").forEach(p => p.classList.add("hidden"));
+  $("#pane-"+b.dataset.tab).classList.remove("hidden");
+}));
+
+// PRODUCTS ADMIN
+$("#newProductBtn").addEventListener("click", () => openProductModal());
+$("#prodSectionFilter").addEventListener("change", renderProductsTable);
+$("#prodSearch").addEventListener("input", renderProductsTable);
+$("#exportProductsBtn").addEventListener("click", () => exportToExcel("Productos", state.products.map(p => ({
+  Nombre:p.name, Sección:p.section, Categoría:catName(p.categoryId), Precio:p.price, Stock:p.stock, Código:p.code||"", Estado:p.status
+}))));
+
+function renderProductsTable(){
+  const tbody = $("#productsTable tbody");
+  const f = $("#prodSectionFilter").value;
+  const q = $("#prodSearch").value.toLowerCase();
+  let list = state.products;
+  if (f) list = list.filter(p => p.section===f);
+  if (q) list = list.filter(p => (p.name||"").toLowerCase().includes(q) || (p.code||"").toLowerCase().includes(q));
+  tbody.innerHTML = list.map(p => `
+    <tr>
+      <td><img class="th-img" src="${p.imageUrl||"https://via.placeholder.com/42"}" alt=""/></td>
+      <td>${escape(p.name)}</td>
+      <td>${escape(p.section)}</td>
+      <td>${escape(catName(p.categoryId))}</td>
+      <td>${fmt(p.price)}</td>
+      <td>${p.stock||0}</td>
+      <td><span class="tag ${p.status==='agotado'?'bad':p.stock<=5?'warn':'ok'}">${p.status==='agotado'?'Agotado':p.stock<=5?'Bajo':'Disp.'}</span></td>
+      <td class="row-actions">
+        <button data-edit="${p.id}">Editar</button>
+        <button class="danger" data-del="${p.id}">Eliminar</button>
+      </td>
+    </tr>`).join("") || `<tr><td colspan="8" class="empty">Sin productos</td></tr>`;
+  $$("#productsTable [data-edit]").forEach(b => b.addEventListener("click", () => openProductModal(b.dataset.edit)));
+  $$("#productsTable [data-del]").forEach(b => b.addEventListener("click", () => deleteProduct(b.dataset.del)));
+}
+
+function openProductModal(id){
+  state.editingProductId = id||null;
+  $("#productModalTitle").textContent = id ? "Editar producto" : "Nuevo producto";
+  $("#productForm").reset();
+  $("#pImagePreview").classList.add("hidden"); $("#pImagePreview").src="";
+  refreshCategorySelect();
+  if (id) {
+    const p = state.products.find(x=>x.id===id);
+    $("#pSection").value = p.section; refreshCategorySelect(p.section);
+    $("#pCategory").value = p.categoryId;
+    $("#pName").value = p.name; $("#pCode").value = p.code||"";
+    $("#pPrice").value = p.price; $("#pStock").value = p.stock||0;
+    $("#pStatus").value = p.status||"disponible";
+    $("#pDesc").value = p.description||"";
+    if (p.imageUrl) { $("#pImagePreview").src = p.imageUrl; $("#pImagePreview").classList.remove("hidden"); }
+  }
+  $("#productModal").classList.remove("hidden");
+}
+$("#pSection").addEventListener("change", () => refreshCategorySelect($("#pSection").value));
+$("#pImage").addEventListener("change", e => {
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader(); r.onload = () => { $("#pImagePreview").src = r.result; $("#pImagePreview").classList.remove("hidden"); }; r.readAsDataURL(f);
+});
+
+function refreshCategorySelect(section){
+  const sel = $("#pCategory"); if (!sel) return;
+  const sec = section || $("#pSection").value;
+  const cats = state.categories.filter(c => !sec || c.section===sec);
+  sel.innerHTML = `<option value="">Seleccione…</option>` + cats.map(c => `<option value="${c.id}">${escape(c.section)} · ${escape(c.name)}</option>`).join("");
+}
+
+$("#productForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const btn = $("#saveProductBtn"); btn.disabled = true;
+  try {
+    const data = {
+      section: $("#pSection").value,
+      categoryId: $("#pCategory").value,
+      name: $("#pName").value.trim(),
+      code: $("#pCode").value.trim(),
+      price: parseFloat($("#pPrice").value)||0,
+      stock: parseInt($("#pStock").value)||0,
+      status: $("#pStatus").value,
+      description: $("#pDesc").value.trim(),
+      updatedAt: FieldValue.serverTimestamp(),
+    };
+    let imageUrl = null;
+    const file = $("#pImage").files[0];
+    if (file) {
+      const path = `products/${Date.now()}_${file.name}`;
+      const snap = await storage.ref(path).put(file);
+      imageUrl = await snap.ref.getDownloadURL();
+    }
+    if (state.editingProductId) {
+      if (imageUrl) data.imageUrl = imageUrl;
+      const before = state.products.find(p=>p.id===state.editingProductId);
+      await db.collection("products").doc(state.editingProductId).update(data);
+      // Stock movement if changed manually
+      if (before && before.stock !== data.stock) {
+        await db.collection("stockMoves").add({
+          productId: state.editingProductId, productName: data.name,
+          type: data.stock > before.stock ? "entrada" : "ajuste",
+          qty: Math.abs(data.stock - before.stock),
+          before: before.stock||0, after: data.stock,
+          userEmail: state.user.email,
+          createdAt: FieldValue.serverTimestamp()
+        });
+      }
+    } else {
+      data.imageUrl = imageUrl||"";
+      data.createdAt = FieldValue.serverTimestamp();
+      const ref = await db.collection("products").add(data);
+      if (data.stock>0) {
+        await db.collection("stockMoves").add({
+          productId: ref.id, productName: data.name, type: "entrada",
+          qty: data.stock, before: 0, after: data.stock,
+          userEmail: state.user.email, createdAt: FieldValue.serverTimestamp()
+        });
+      }
+    }
+    closeAllModals(); toast("Producto guardado");
+  } catch (err) { console.error(err); toast(err.message||"Error"); }
+  finally { btn.disabled = false; }
+});
+
+async function deleteProduct(id){
+  if (!confirm("¿Eliminar producto?")) return;
+  try { await db.collection("products").doc(id).delete(); toast("Eliminado"); }
+  catch (err) { toast(err.message); }
+}
+
+// CATEGORIES ADMIN
+$("#newCategoryBtn").addEventListener("click", () => openCategoryModal());
+function openCategoryModal(id){
+  state.editingCategoryId = id||null;
+  $("#categoryModalTitle").textContent = id ? "Editar categoría" : "Nueva categoría";
+  $("#categoryForm").reset();
+  if (id) {
+    const c = state.categories.find(x=>x.id===id);
+    $("#cSection").value = c.section; $("#cName").value = c.name; $("#cOrder").value = c.order||0;
+  }
+  $("#categoryModal").classList.remove("hidden");
+}
+$("#categoryForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const data = {
+    section: $("#cSection").value, name: $("#cName").value.trim(),
+    order: parseInt($("#cOrder").value)||0, updatedAt: FieldValue.serverTimestamp()
+  };
+  try {
+    if (state.editingCategoryId) await db.collection("categories").doc(state.editingCategoryId).update(data);
+    else { data.createdAt = FieldValue.serverTimestamp(); await db.collection("categories").add(data); }
+    closeAllModals(); toast("Categoría guardada");
+  } catch (err) { toast(err.message); }
+});
+
+function renderCategoriesList(){
+  const wrap = $("#catList");
+  if (!state.categories.length) { wrap.innerHTML = `<p class="empty">Aún no hay categorías. Crea una para comenzar.</p>`; return; }
+  wrap.innerHTML = state.categories.map(c => `
+    <div class="cat-row">
+      <div>
+        <div class="cat-section">${escape(c.section)}</div>
+        <div class="cat-name">${escape(c.name)}</div>
+      </div>
+      <div class="row-actions" style="margin-left:auto">
+        <button data-edit-cat="${c.id}">Editar</button>
+        <button class="danger" data-del-cat="${c.id}">Eliminar</button>
+      </div>
+    </div>`).join("");
+  $$("#catList [data-edit-cat]").forEach(b => b.addEventListener("click", () => openCategoryModal(b.dataset.editCat)));
+  $$("#catList [data-del-cat]").forEach(b => b.addEventListener("click", async () => {
+    if (!confirm("¿Eliminar categoría?")) return;
+    await db.collection("categories").doc(b.dataset.delCat).delete(); toast("Eliminada");
+  }));
+}
+
+// SALES ADMIN
+function renderSalesTable(){
+  const tbody = $("#salesTable tbody");
+  tbody.innerHTML = state.sales.map(s => {
+    const date = s.createdAt?.toDate ? s.createdAt.toDate() : new Date();
+    const clienteNombre = s.customerName || s.customer || "—";
+    return `
+      <tr>
+        <td>${String(s.number).padStart(6,"0")}</td>
+        <td>${date.toLocaleString()}</td>
+        <td>${escape(clienteNombre)}</td>
+        <td>${s.items.reduce((a,i)=>a+i.qty,0)}</td>
+        <td><b>${fmt(s.total)}</b></td>
+        <td>${escape(s.method||"")}</td>
+        <td>${escape(s.cashierEmail||"")}</td>
+        <td class="row-actions"><button data-view-sale="${s.id}">Ver boleta</button></td>
+      </tr>`;
+  }).join("") || `<tr><td colspan="8" class="empty">Sin ventas registradas</td></tr>`;
+  $$("#salesTable [data-view-sale]").forEach(b => b.addEventListener("click", () => {
+    const s = state.sales.find(x=>x.id===b.dataset.viewSale); showTicket(s);
+  }));
+}
+$("#exportSalesBtn").addEventListener("click", () => exportToExcel("Ventas", state.sales.map(s => ({
+  Numero: s.number, Fecha: (s.createdAt?.toDate?.()||new Date()).toLocaleString(),
+  Cliente: s.customerName || s.customer || "",
+  Total: s.total, Items: s.items.reduce((a,i)=>a+i.qty,0), Pago: s.method, Cajero: s.cashierEmail
+}))));
+
+// STOCK MOVES
+function renderStockTable(){
+  const tbody = $("#stockTable tbody");
+  tbody.innerHTML = state.stockMoves.map(m => {
+    const date = m.createdAt?.toDate ? m.createdAt.toDate() : new Date();
+    const tag = m.type==="entrada" ? "ok" : m.type==="salida" ? "bad" : "warn";
+    return `<tr>
+      <td>${date.toLocaleString()}</td>
+      <td>${escape(m.productName)}</td>
+      <td><span class="tag ${tag}">${m.type}</span></td>
+      <td>${m.qty}</td><td>${m.before}</td><td>${m.after}</td>
+      <td>${escape(m.userEmail||"")}</td>
+    </tr>`;
+  }).join("") || `<tr><td colspan="7" class="empty">Sin movimientos</td></tr>`;
+}
+
+// USERS
+function renderUsersTable(){
+  const tbody = $("#usersTable tbody");
+  tbody.innerHTML = state.users.map(u => `
+    <tr>
+      <td>${escape(u.email)}</td>
+      <td>
+        <select data-role="${u.id}">
+          <option value="cajero" ${u.role==='cajero'?'selected':''}>Cajero</option>
+          <option value="admin" ${u.role==='admin'?'selected':''}>Admin</option>
+        </select>
+      </td>
+      <td>${u.createdAt?.toDate?.().toLocaleString?.()||"-"}</td>
+      <td class="row-actions"><button data-save-user="${u.id}">Guardar</button></td>
+    </tr>`).join("");
+  $$("#usersTable [data-save-user]").forEach(b => b.addEventListener("click", async () => {
+    const id = b.dataset.saveUser;
+    const role = $(`#usersTable select[data-role="${id}"]`).value;
+    await db.collection("users").doc(id).update({ role });
+    toast("Rol actualizado");
+  }));
+}
+
+// DASHBOARD
+function renderDashboard(){
+  const today = todayKey();
+  const todays = state.sales.filter(s => s.dateKey === today);
+  const totalToday = todays.reduce((s,x)=>s+(x.total||0),0);
+  $("#kpiSalesToday").textContent = fmt(totalToday);
+  $("#kpiTicketsToday").textContent = todays.length;
+  $("#kpiProducts").textContent = state.products.length;
+  $("#kpiLowStock").textContent = state.products.filter(p => (p.stock||0) <= 5).length;
+
+  // Top products
+  const map = new Map();
+  state.sales.forEach(s => s.items.forEach(i => {
+    map.set(i.name, (map.get(i.name)||0) + i.qty);
+  }));
+  const top = [...map.entries()].sort((a,b)=>b[1]-a[1]).slice(0,5);
+  const ol = $("#topProducts");
+  ol.innerHTML = top.length ? top.map(([n,q])=>`<li>${escape(n)} <b>· ${q} u.</b></li>`).join("") : `<li class="empty">Sin datos aún.</li>`;
+}
+
+// EXPORT EXCEL
+function exportToExcel(name, rows){
+  if (!rows.length) { toast("Sin datos"); return; }
+  const ws = XLSX.utils.json_to_sheet(rows);
+  const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, name);
+  XLSX.writeFile(wb, `JUANPAPA-${name}-${Date.now()}.xlsx`);
+}
+
+// MODALS
+function closeAllModals(){
+  $$(".modal").forEach(m => m.classList.add("hidden"));
+}
+document.addEventListener("click", e => {
+  if (e.target.matches("[data-close]") || e.target.closest("[data-close]")) closeAllModals();
+});
+
+// Background click on modals
+$$(".modal").forEach(m => m.addEventListener("click", e => { if (e.target === m) closeAllModals(); }));
+
+// PWA service worker
+if (false && "serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/app/sw.js").catch(()=>{});
+}
+
+// =============== CLIENTES ===============
+function renderClientesTable(){
+  const tbody = $("#clientesTable tbody");
+  if (!tbody) return;
+  const q = ($("#clienteSearch")?.value||"").toLowerCase();
+  let list = state.customers;
+  if (q) list = list.filter(c =>
+    (c.nombre||"").toLowerCase().includes(q) ||
+    (c.rut||"").toLowerCase().includes(q) ||
+    (c.telefono||"").toLowerCase().includes(q)
+  );
+  tbody.innerHTML = list.map(c => {
+    const ventasCliente = state.sales.filter(s => s.customerId === c.id).length;
+    return `<tr>
+      <td><strong>${escape(c.nombre)}</strong></td>
+      <td>${escape(c.rut||"—")}</td>
+      <td>${escape(c.telefono||"—")}</td>
+      <td>${escape(c.email||"—")}</td>
+      <td>${escape(c.direccion||"—")}</td>
+      <td><span class="tag ok">${ventasCliente}</span></td>
+      <td class="row-actions">
+        <button data-edit-cliente="${c.id}">Editar</button>
+        <button class="danger" data-del-cliente="${c.id}">Eliminar</button>
+      </td>
+    </tr>`;
+  }).join("") || `<tr><td colspan="7" class="empty">Sin clientes registrados. Crea uno con el botón azul.</td></tr>`;
+  $$("#clientesTable [data-edit-cliente]").forEach(b => b.addEventListener("click", () => openClienteModal(b.dataset.editCliente)));
+  $$("#clientesTable [data-del-cliente]").forEach(b => b.addEventListener("click", async () => {
+    if (!confirm("¿Eliminar cliente?")) return;
+    await db.collection("customers").doc(b.dataset.delCliente).delete(); toast("Cliente eliminado");
+  }));
+}
+
+$("#clienteSearch")?.addEventListener("input", renderClientesTable);
+
+function openClienteModal(id){
+  state.editingCustomerId = id||null;
+  $("#clienteModalTitle").textContent = id ? "Editar cliente" : "Nuevo cliente";
+  $("#clienteForm").reset();
+  if (id) {
+    const c = state.customers.find(x=>x.id===id);
+    if (c) {
+      $("#clNombre").value = c.nombre||"";
+      $("#clRut").value = c.rut||"";
+      $("#clTelefono").value = c.telefono||"";
+      $("#clEmail").value = c.email||"";
+      $("#clDireccion").value = c.direccion||"";
+      $("#clNotas").value = c.notas||"";
+    }
+  }
+  $("#clienteModal").classList.remove("hidden");
+}
+
+$("#newClienteBtn")?.addEventListener("click", () => openClienteModal());
+
+$("#clienteForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const btn = $("#saveClienteBtn"); btn.disabled = true;
+  try {
+    const data = {
+      nombre: $("#clNombre").value.trim(),
+      rut: $("#clRut").value.trim(),
+      telefono: $("#clTelefono").value.trim(),
+      email: $("#clEmail").value.trim(),
+      direccion: $("#clDireccion").value.trim(),
+      notas: $("#clNotas").value.trim(),
+      updatedAt: FieldValue.serverTimestamp(),
+    };
+    if (state.editingCustomerId) {
+      await db.collection("customers").doc(state.editingCustomerId).update(data);
+    } else {
+      data.createdAt = FieldValue.serverTimestamp();
+      await db.collection("customers").add(data);
+    }
+    closeAllModals(); toast("Cliente guardado ✓");
+  } catch(err){ toast(err.message); }
+  finally { btn.disabled = false; }
+});
+
+$("#exportClientesBtn")?.addEventListener("click", () => exportToExcel("Clientes", state.customers.map(c => ({
+  Nombre: c.nombre, RUT: c.rut||"", Telefono: c.telefono||"", Email: c.email||"", Direccion: c.direccion||""
+}))));
+
+// =============== NUEVA VENTA (desde admin) ===============
+let nvCart = [];
+let nvClienteId = null;
+
+function openNuevaVentaModal(){
+  nvCart = [];
+  nvClienteId = null;
+  $("#nvClienteSearch").value = "";
+  $("#nvClienteManual").value = "";
+  $("#nvProdSearch").value = "";
+  $("#nvClienteResults").style.display = "none";
+  $("#nvClienteResults").innerHTML = "";
+  $("#nvProdResults").style.display = "none";
+  $("#nvProdResults").innerHTML = "";
+  const selDiv = $("#nvClienteSeleccionado");
+  selDiv.style.display = "none";
+  $("#nvNotas").value = "";
+  renderNvCart();
+  $("#nuevaVentaModal").classList.remove("hidden");
+}
+
+$("#newSaleBtn")?.addEventListener("click", openNuevaVentaModal);
+
+// Cliente search dentro de nueva venta
+$("#nvClienteSearch").addEventListener("input", () => {
+  const q = $("#nvClienteSearch").value.trim().toLowerCase();
+  const res = $("#nvClienteResults");
+  if (!q) { res.style.display = "none"; res.innerHTML = ""; return; }
+  const matches = state.customers.filter(c =>
+    (c.nombre||"").toLowerCase().includes(q) ||
+    (c.rut||"").toLowerCase().includes(q) ||
+    (c.telefono||"").toLowerCase().includes(q)
+  ).slice(0, 8);
+  if (!matches.length) { res.style.display = "none"; res.innerHTML = ""; return; }
+  res.style.display = "block";
+  res.innerHTML = matches.map(c => `
+    <div class="cli-row" data-cid="${c.id}">
+      <div>
+        <div class="cli-name">${escape(c.nombre)}</div>
+        <div class="cli-detail">${[c.rut, c.telefono, c.email].filter(Boolean).join(" · ")}</div>
+      </div>
+    </div>`).join("");
+  res.querySelectorAll(".cli-row").forEach(row => row.addEventListener("click", () => {
+    const c = state.customers.find(x => x.id === row.dataset.cid);
+    if (!c) return;
+    nvClienteId = c.id;
+    $("#nvClienteSearch").value = "";
+    res.style.display = "none";
+    const selDiv = $("#nvClienteSeleccionado");
+    selDiv.style.display = "flex";
+    $("#nvClienteNombre").textContent = c.nombre;
+    $("#nvClienteDetalle").textContent = [c.rut, c.telefono, c.email].filter(Boolean).join(" · ");
+    $("#nvClienteManual").value = "";
+    $("#nvClienteManual").placeholder = "Cliente seleccionado arriba";
+  }));
+});
+
+$("#nvLimpiarCliente").addEventListener("click", () => {
+  nvClienteId = null;
+  $("#nvClienteSeleccionado").style.display = "none";
+  $("#nvClienteNombre").textContent = "";
+  $("#nvClienteDetalle").textContent = "";
+  $("#nvClienteManual").placeholder = "O escribe nombre manual…";
+});
+
+// Producto search dentro de nueva venta
+$("#nvProdSearch").addEventListener("input", () => {
+  const q = $("#nvProdSearch").value.trim().toLowerCase();
+  const res = $("#nvProdResults");
+  if (!q) { res.style.display = "none"; res.innerHTML = ""; return; }
+  const matches = state.products.filter(p =>
+    ((p.name||"").toLowerCase().includes(q) || (p.code||"").toLowerCase().includes(q)) &&
+    p.stock > 0 && p.status !== "agotado"
+  ).slice(0, 10);
+  if (!matches.length) { res.style.display = "none"; res.innerHTML = ""; return; }
+  res.style.display = "block";
+  res.innerHTML = matches.map(p => `
+    <div class="nv-prod-row" data-pid="${p.id}">
+      <img src="${p.imageUrl||"https://via.placeholder.com/40"}" alt="" />
+      <div>
+        <div class="nv-pr-name">${escape(p.name)}</div>
+        <div class="nv-pr-meta">Stock: ${p.stock} · ${escape(p.section)}</div>
+      </div>
+      <div class="nv-pr-price">${fmt(p.price)}</div>
+    </div>`).join("");
+  res.querySelectorAll(".nv-prod-row").forEach(row => row.addEventListener("click", () => {
+    const p = state.products.find(x => x.id === row.dataset.pid);
+    if (!p) return;
+    const existing = nvCart.find(i => i.id === p.id);
+    if (existing) {
+      if (existing.qty >= p.stock) { toast("Stock máximo alcanzado"); return; }
+      existing.qty++;
+    } else {
+      nvCart.push({ id:p.id, name:p.name, price:p.price, qty:1, section:p.section, imageUrl:p.imageUrl||"" });
+    }
+    res.style.display = "none";
+    $("#nvProdSearch").value = "";
+    renderNvCart();
+    toast(`${p.name} agregado`);
+  }));
+});
+
+function renderNvCart(){
+  const container = $("#nvCartItems");
+  if (!nvCart.length) {
+    container.innerHTML = `<p style="color:var(--muted);text-align:center;padding:20px;font-size:.9rem">Agrega productos usando el buscador</p>`;
+    $("#nvTotal").textContent = fmt(0);
+    return;
+  }
+  container.innerHTML = nvCart.map(i => `
+    <div class="nv-cart-item">
+      <img src="${i.imageUrl||"https://via.placeholder.com/36"}" alt="" style="width:36px;height:36px;border-radius:8px;object-fit:cover;flex-shrink:0"/>
+      <div style="flex:1;min-width:0">
+        <div class="nv-ci-name">${escape(i.name)}</div>
+        <div class="nv-ci-price">${fmt(i.price)} c/u · Subtotal: ${fmt(i.price*i.qty)}</div>
+      </div>
+      <div class="nv-qty">
+        <button data-nvdec="${i.id}">−</button>
+        <span>${i.qty}</span>
+        <button data-nvinc="${i.id}">+</button>
+      </div>
+      <button class="nv-ci-rm" data-nvrm="${i.id}">✕</button>
+    </div>`).join("");
+  const total = nvCart.reduce((s,i)=>s+i.price*i.qty,0);
+  $("#nvTotal").textContent = fmt(total);
+  container.querySelectorAll("[data-nvinc]").forEach(b => b.addEventListener("click", () => {
+    const it = nvCart.find(i=>i.id===b.dataset.nvinc);
+    const p = state.products.find(x=>x.id===b.dataset.nvinc);
+    if (it && p && it.qty < p.stock) { it.qty++; renderNvCart(); }
+    else toast("Stock insuficiente");
+  }));
+  container.querySelectorAll("[data-nvdec]").forEach(b => b.addEventListener("click", () => {
+    const it = nvCart.find(i=>i.id===b.dataset.nvdec);
+    if (!it) return;
+    if (it.qty <= 1) nvCart = nvCart.filter(i=>i.id!==b.dataset.nvdec);
+    else it.qty--;
+    renderNvCart();
+  }));
+  container.querySelectorAll("[data-nvrm]").forEach(b => b.addEventListener("click", () => {
+    nvCart = nvCart.filter(i=>i.id!==b.dataset.nvrm); renderNvCart();
+  }));
+}
+
+$("#nvConfirmarBtn").addEventListener("click", async () => {
+  if (!nvCart.length) { toast("Agrega al menos un producto"); return; }
+  const btn = $("#nvConfirmarBtn"); btn.disabled = true;
+  try {
+    const cliente = state.customers.find(c => c.id === nvClienteId);
+    const customerName = cliente ? cliente.nombre : ($("#nvClienteManual").value.trim() || null);
+    const method = $("#nvMetodo").value;
+    const notes = $("#nvNotas").value.trim();
+
+    // Use nvCart as cart temporarily
+    const savedCart = state.cart;
+    state.cart = nvCart.map(i=>({...i}));
+    const sale = await commitSale({ customer: customerName, method, notes, customerId: nvClienteId||null, customerName });
+    state.cart = savedCart;
+
+    closeAllModals();
+    showTicket(sale);
+    toast("✓ Venta registrada");
+    nvCart = [];
+    nvClienteId = null;
+  } catch(err){ console.error(err); toast(err.message||"Error en la venta"); }
+  finally { btn.disabled = false; }
+});
+
+// Patch commitSale to accept customerId + customerName
+</script>
